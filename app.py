@@ -74,8 +74,7 @@ def build_row(ticker, name, sector, df, shariah_set, pn17_set):
         code4 = ticker.replace(".KL", "").replace("MYX:", "")
 
         checks = {}
-
-checks['Shariah'] = (code4 in shariah_set) if len(shariah_set) > 0 else True
+        checks['Shariah'] = (code4 in shariah_set) if len(shariah_set) > 0 else True
         checks['Price'] = (0.20 <= price <= 2.00)
         checks['Uptrend'] = hh_hl
         checks['Above MA50'] = (price > ma50)
@@ -317,7 +316,7 @@ with tab1:
 with tab2:
     st.subheader("Comprehensive Detail - All Stocks")
     st.dataframe(df_display, width='stretch', hide_index=True)
-st.download_button("Download as CSV", df_display.to_csv(index=False), "bursa_sop.csv", "text/csv")
+    st.download_button("Download as CSV", df_display.to_csv(index=False), "bursa_sop.csv", "text/csv")
 
     st.divider()
     st.subheader("TradingView Interactive Chart - Free Widget (15-min delayed)")
@@ -377,4 +376,4 @@ with tab3:
         st.write("**By RSI Bucket**")
         st.bar_chart(df_display['RSI Bucket'].value_counts())
     st.write("**By SOP Stage**")
-st.bar_chart(df_display['SOP Stage'].value_counts())
+    st.bar_chart(df_display['SOP Stage'].value_counts())
