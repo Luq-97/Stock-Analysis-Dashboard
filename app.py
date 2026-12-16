@@ -332,7 +332,7 @@ with tab2:
           <script>
           new TradingView.widget({{
             "autosize": true,
-            "symbol": "MYX:{sel_code}",
+            "symbol": "KLSE:{sel_code}",
             "interval": "D",
             "timezone": "Asia/Kuala_Lumpur",
             "theme": "light",
